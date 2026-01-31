@@ -9,6 +9,8 @@ from supabase import create_client
 from services.supabase import get_or_create_user, create_conversation, save_conversation_history
 from services.zoho_crm import zoho_search_contact, zoho_create_contact, zoho_create_case, zoho_get_cases_for_contact
 from livekit.plugins import tavus
+from livekit.plugins import google, noise_cancellation
+
 # Suppress noisy debug logs
 logging.getLogger("hpack").setLevel(logging.WARNING)
 logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -150,11 +152,15 @@ async def my_agent(ctx: JobContext):
     print(f"💬 Created conversation: {conversation_id}")
 
     session = AgentSession(
-        llm=openai.realtime.RealtimeModel(voice="coral")
+        llm=google.realtime.RealtimeModel(
+            model="gemini-2.5-flash-native-audio-latest",
+            instructions=Assistant().instructions,
+            voice="Puck",
+        )
     )
 
     avatar = tavus.AvatarSession(
-        replica_id="r7bc3db0d581",  # ID of the Tavus replica to use
+        replica_id="r1a4e22fa0d9",  # ID of the Tavus replica to use
         persona_id="pafbddf87a2b",  # ID of the Tavus persona to use (see preceding section for configuration details)
     )
 
