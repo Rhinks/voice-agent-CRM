@@ -4,15 +4,23 @@ from supabase import create_client
 
 load_dotenv(".env.local")
 
-# --- Supabase ---
-supabase = create_client(
-    os.environ["SUPABASE_URL"],
-    os.environ["SUPABASE_SERVICE_ROLE_KEY"]
-)
+# --- Supabase (lazy initialization) ---
+_supabase_client = None
+
+def get_supabase():
+    """Get Supabase client (lazy initialization for Docker build compatibility)."""
+    global _supabase_client
+    if _supabase_client is None:
+        _supabase_client = create_client(
+            os.environ.get("SUPABASE_URL"),
+            os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
+        )
+    return _supabase_client
 
 # SUPABASE FUNCTIONS
 
 async def get_or_create_user(identifier: str):
+    supabase = get_supabase()
     res = supabase.table("users").select("id").eq("identifier", identifier).execute()
     if res.data:
         return res.data[0]["id"]
@@ -21,12 +29,14 @@ async def get_or_create_user(identifier: str):
 
 
 async def create_conversation(user_id: str):
+    supabase = get_supabase()
     ins = supabase.table("conversations").insert({"user_id": user_id}).execute()
     return ins.data[0]["id"]
 
 
 async def save_conversation_history(conversation_id: str, history):
     """Save all messages from session.history to Supabase one by one (preserves order)."""
+    supabase = get_supabase()
     saved_count = 0
 
     for item in history.items:

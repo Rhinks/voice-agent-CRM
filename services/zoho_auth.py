@@ -6,9 +6,9 @@ load_dotenv(".env.local")
 
 
 # --- Zoho CRM Config ---
-ZOHO_CLIENT_ID = os.environ["ZOHO_CLIENT_ID"]
-ZOHO_CLIENT_SECRET = os.environ["ZOHO_CLIENT_SECRET"]
-ZOHO_REFRESH_TOKEN = os.environ["ZOHO_REFRESH_TOKEN"]
+ZOHO_CLIENT_ID = os.environ.get("ZOHO_CLIENT_ID")
+ZOHO_CLIENT_SECRET = os.environ.get("ZOHO_CLIENT_SECRET")
+ZOHO_REFRESH_TOKEN = os.environ.get("ZOHO_REFRESH_TOKEN")
 ZOHO_API_DOMAIN = os.environ.get("ZOHO_API_DOMAIN", "https://www.zohoapis.in")
 ZOHO_ACCOUNTS_URL = os.environ.get("ZOHO_ACCOUNTS_URL", "https://accounts.zoho.in")
 
