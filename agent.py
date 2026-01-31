@@ -8,7 +8,7 @@ from livekit.plugins import openai, noise_cancellation
 from supabase import create_client
 from services.supabase import get_or_create_user, create_conversation, save_conversation_history
 from services.zoho_crm import zoho_search_contact, zoho_create_contact, zoho_create_case, zoho_get_cases_for_contact
-
+from livekit.plugins import tavus
 # Suppress noisy debug logs
 logging.getLogger("hpack").setLevel(logging.WARNING)
 logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -153,6 +153,11 @@ async def my_agent(ctx: JobContext):
         llm=openai.realtime.RealtimeModel(voice="coral")
     )
 
+    avatar = tavus.AvatarSession(
+        replica_id="r7bc3db0d581",  # ID of the Tavus replica to use
+        persona_id="pafbddf87a2b",  # ID of the Tavus persona to use (see preceding section for configuration details)
+    )
+
     # Save conversation to Supabase when session ends
     async def save_transcript_on_shutdown():
         print(f"\n{'='*60}")
@@ -166,6 +171,8 @@ async def my_agent(ctx: JobContext):
             traceback.print_exc()
 
     ctx.add_shutdown_callback(save_transcript_on_shutdown)
+
+    await avatar.start(session, room=ctx.room)
 
     await session.start(
         room=ctx.room,
@@ -191,3 +198,8 @@ async def my_agent(ctx: JobContext):
 
 if __name__ == "__main__":
     agents.cli.run_app(server)
+
+
+
+
+    

@@ -10,7 +10,6 @@ supabase = create_client(
     os.environ["SUPABASE_SERVICE_ROLE_KEY"]
 )
 
-
 # SUPABASE FUNCTIONS
 
 async def get_or_create_user(identifier: str):

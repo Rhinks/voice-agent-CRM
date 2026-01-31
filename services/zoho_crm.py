@@ -1,7 +1,6 @@
 import httpx
 from services.zoho_auth import zoho_headers, ZOHO_API_DOMAIN
 
-
 # ZOHO CRM FUNCTIONS (called by the agent's tools)
 
 async def zoho_search_contact(name: str) -> dict | None:
@@ -30,7 +29,6 @@ async def zoho_search_contact(name: str) -> dict | None:
         else:
             print(f"  ❌ No contact found for '{name}'")
     return None
-
 
 async def zoho_create_contact(first_name: str, last_name: str) -> dict:
     """Create a new contact in Zoho CRM."""
@@ -82,7 +80,6 @@ async def zoho_create_case(contact_id: str, subject: str, description: str) -> d
         case_id = created["details"]["id"]
         print(f"  ✅ Created case: {subject} (id: {case_id})")
         return {"id": case_id, "Subject": subject}
-
 
 async def zoho_get_cases_for_contact(contact_id: str) -> list:
     """Get all open cases for a contact."""

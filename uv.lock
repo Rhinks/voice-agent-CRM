@@ -721,6 +721,9 @@ images = [
 openai = [
     { name = "livekit-plugins-openai" },
 ]
+tavus = [
+    { name = "livekit-plugins-tavus" },
+]
 
 [[package]]
 name = "livekit-api"
@@ -786,6 +789,18 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/52/0b/3c171bc66e9235d6f77cb168e6c2e0e9e2a9acce45be5f682868a2531367/livekit_plugins_openai-1.3.12.tar.gz", hash = "sha256:0c3a64cf89ef6abfa3c4c42046c3b76f622e38116f148c90b5b2074aa95191b7", size = 48890, upload-time = "2026-01-21T22:13:56.002Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ef/ce/73707e3741f80472b68487272a90b02ad0b2c06880a5ed524280e85ddc20/livekit_plugins_openai-1.3.12-py3-none-any.whl", hash = "sha256:aec1f370fd635a2f9b4074805f0875a8903e266ba7db21c7e1077ae7fb675432", size = 56718, upload-time = "2026-01-21T22:13:55.108Z" },
+]
+
+[[package]]
+name = "livekit-plugins-tavus"
+version = "1.3.12"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "livekit-agents" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/78/7c/c361bd99c0c94eb2efebeee61c07f6f4d12004f856fc573a7035e26b9a94/livekit_plugins_tavus-1.3.12.tar.gz", hash = "sha256:941c71d326773ced882f8dc72d5ddd0e8146d838872b7a98e8214b67320be56a", size = 5534, upload-time = "2026-01-21T22:14:24.398Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d7/38/9c5e7f606d1a2b94f236234651990118d5c214724895a463b448b216ff95/livekit_plugins_tavus-1.3.12-py3-none-any.whl", hash = "sha256:bddb87cd9d2d6f04a940f0a3643d879968511c42491b7487d91889b52f6bc50b", size = 6058, upload-time = "2026-01-21T22:14:23.563Z" },
 ]
 
 [[package]]
@@ -1795,7 +1810,7 @@ name = "voice-agent-crm"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
-    { name = "livekit-agents", extra = ["openai"] },
+    { name = "livekit-agents", extra = ["openai", "tavus"] },
     { name = "livekit-plugins-noise-cancellation" },
     { name = "python-dotenv" },
     { name = "sounddevice" },
@@ -1804,7 +1819,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "livekit-agents", extras = ["openai"], specifier = "~=1.3" },
+    { name = "livekit-agents", extras = ["openai", "tavus"], specifier = "~=1.3" },
     { name = "livekit-plugins-noise-cancellation", specifier = "~=0.2" },
     { name = "python-dotenv", specifier = ">=1.2.1" },
     { name = "sounddevice", specifier = ">=0.5.5" },
