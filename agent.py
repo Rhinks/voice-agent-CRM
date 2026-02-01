@@ -161,7 +161,7 @@ async def my_agent(ctx: JobContext):
 
     avatar = tavus.AvatarSession(
         replica_id="r1a4e22fa0d9",  # ID of the Tavus replica to use
-        persona_id="pafbddf87a2b",  # ID of the Tavus persona to use (see preceding section for configuration details)
+        persona_id="p53348664a69",  # ID of the Tavus persona to use (see preceding section for configuration details)
     )
 
     # Save conversation to Supabase when session ends
